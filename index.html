@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="id" style="height: 100%;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sebuah Perjalanan...</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Montserrat:wght@400;700&family=Patrick+Hand&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Gaegu', cursive;
+            font-size: 1.15rem;
+            background-color: #f4f4f4;
+            color: #333;
+            margin: 0;
+            line-height: 1.4;
+            height: 100%;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Halaman Awal (Landing) */
+        #landing {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('assets/images/landing-bg.jpg') no-repeat center center/cover;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            transition: opacity 1s ease-out;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        #page-countdown {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('assets/images/landing-bg.jpg') no-repeat center center/cover;
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            text-shadow: 4px 4px 10px rgba(0,0,0,0.5);
+        }
+
+        .fullscreen {
+            min-height: 100vh;
+        }
+
+        #landing .content {
+            max-width: 600px;
+            animation: fadeIn 2s ease-in;
+            padding: 20px;
+        }
+
+        .primary-btn {
+            background-color: #00529B;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1rem;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-top: 15px;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        .primary-btn:hover {
+            background-color: #003c71;
+            transform: translateY(-2px);
+        }
+
+        .page {
+            display: none;
+            min-height: 100vh;
+            width: 100%;
+            padding: 20px;
+            box-sizing: border-box;
+            animation: fadeIn 0.8s;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .content-section {
+            background: white;
+            padding: 30px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            width: 100%;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        /* KHUSUS TAMPILAN POS 2 */
+        .pos2-container {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 30px 20px;
+            box-shadow: 0 4px 25px rgba(0,0,0,0.08);
+            display: flex;
+            align-items: stretch;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .pos2-card-uniform {
+            background: #ffffff;
+            border: 2px solid #d0d7de;
+            border-radius: 14px;
+            padding: 20px;
+            width: 310px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.06);
+            text-align: center;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .pos2-card-uniform img {
+            width: 100%;
+            height: 340px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .pos2-text-content {
+            font-family: 'Gaegu', cursive;
+            font-size: 1.15rem;
+            color: #222;
+            line-height: 1.4;
+            text-align: center;
+            width: 100%;
+        }
+
+        /* KHUSUS TAMPILAN POS 1 & 3 & HALAMAN VIDEO PUNCAK */
+        .pos-container {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 35px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .pos-text-content {
+            flex: 1;
+            min-width: 280px;
+            font-family: 'Gaegu', cursive;
+            font-size: 1.2rem;
+            color: #222;
+            line-height: 1.4;
+        }
+
+        .pos-badge {
+            display: inline-block;
+            background-color: #00529B; 
+            color: white;
+            padding: 4px 12px;
+            font-family: 'Gaegu', cursive;
+            font-weight: 700;
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+        }
+
+        .pos-image-single-container {
+            flex: 0 0 280px;
+            width: 100%;
+            max-width: 280px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .pos-image-item img {
+            width: 100%;
+            max-width: 240px;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        @keyframes rotateGlobe {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .rotating-earth {
+            animation: rotateGlobe 20s linear infinite;
+            background: transparent !important;
+            box-shadow: none !important;
+        }
+
+        #page-map {
+            background: linear-gradient(rgba(0, 82, 155, 0.4), rgba(0, 82, 155, 0.4)), url('assets/images/map-bg.jfif') no-repeat center center/cover;
+        }
+
+        .game-map-container {
+            background-color: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(8px);
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            border-radius: 16px;
+            padding: 30px 20px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            max-width: 450px;
+            width: 90%;
+            margin: 0 auto;
+        }
+
+        .back-to-map-btn {
+            margin-top: 25px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .game-map-title {
+            text-align: center;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.6rem;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+            margin-bottom: 15px;
+            letter-spacing: 1.5px;
+        }
+
+        .map-path {
+            position: relative;
+            margin: 0 auto;
+            height: 520px;
+        }
+
+        .road-curve {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        
+        .road-curve svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .map-node {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+        }
+
+        .node-pos1   { top: 88%; left: 25%; }
+        .node-persib { top: 68%; left: 75%; }
+        .node-alam   { top: 48%; left: 25%; }
+        .node-puncak { top: 28%; left: 75%; }
+        .node-galeri { top: 10%; left: 50%; }
+
+        .map-pin {
+            background-color: #00529B;
+            color: white;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1rem;
+            border: 2.5px solid #fff;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+            transition: transform 0.3s, background-color 0.3s;
+            cursor: pointer;
+        }
+
+        .map-pin:hover {
+            transform: scale(1.15);
+            background-color: #003c71;
+        }
+
+        .map-label {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-size: 0.95rem;
+            font-family: 'Gaegu', cursive;
+            font-weight: 600;
+            color: #333;
+            margin-top: 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+            white-space: nowrap;
+            border: 1px solid #ccc;
+        }
+
+        .map-pin.locked {
+            background-color: #b0b0b0;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .map-pin.completed {
+            background-color: #28a745;
+            font-size: 1.2rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        #music-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 45px;
+            height: 45px;
+            background-color: rgba(0, 0, 0, 0.6);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 1000;
+            transition: background-color 0.3s, transform 0.3s;
+            user-select: none;
+        }
+        #music-toggle:hover {
+            background-color: rgba(0, 0, 0, 0.9);
+            transform: scale(1.1);
+        }
+
+        /* =========================================================
+            CSS ICON AMPLOP INTERAKTIF (BERSIH & TERTUTUP SEMPURNA)
+           ========================================================= */
+        .envelope-wrapper {
+            display: flex;
+            justify-content: center;
+            cursor: pointer;
+            margin: 30px auto;
+        }
+
+        .envelope-container {
+            position: relative;
+            width: 240px;
+            height: 160px;
+            background-color: #f3c68f;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+            overflow: visible; 
+        }
+
+        .envelope-container:hover {
+            transform: scale(1.05);
+        }
+
+        /* Badan Amplop Belakang */
+        .envelope-body {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #e5b37e;
+            border-radius: 0 0 10px 10px;
+            z-index: 1;
+        }
+
+        /* Kantong Segitiga Depan Amplop */
+        .envelope-pocket {
+            position: absolute;
+            bottom: 0;
+            width: 0;
+            height: 0;
+            border-left: 120px solid transparent;
+            border-right: 120px solid transparent;
+            border-bottom: 95px solid #e0ab6d;
+            border-radius: 0 0 10px 10px;
+            z-index: 3;
+        }
+
+        /* Penutup Atas Amplop */
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 120px solid transparent;
+            border-right: 120px solid transparent;
+            border-top: 85px solid #d4954b;
+            transform-origin: top;
+            transition: transform 0.6s ease;
+            z-index: 4;
+        }
+
+        /* Kondisi Ketika Amplop Terbuka (Flap Terlipat ke Atas) */
+        .envelope-container.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+
+        /* Modal Popup Ucapan */
+        .modal {
+            display: none; 
+            position: fixed; 
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            justify-content: center; align-items: center;
+            z-index: 2000;
+        }
+        .modal-content {
+            background: white; padding: 40px; border-radius: 20px;
+            text-align: center; max-width: 400px; width: 80%;
+            animation: fadeIn 0.5s;
+        }
+
+        /* =========================================================
+            STYLE GALERI POLAROID & NAVIGASI PANAH
+           ========================================================= */
+        .gallery-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .gallery-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            max-width: 850px;
+            min-height: 340px;
+        }
+
+        .polaroid-card {
+            background: #fff;
+            padding: 12px 12px 35px 12px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+            width: 190px;
+            box-sizing: border-box;
+            text-align: center;
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .polaroid-card:nth-child(1) { transform: rotate(-4deg); }
+        .polaroid-card:nth-child(2) { transform: rotate(3deg); translateY(-10px); }
+        .polaroid-card:nth-child(3) { transform: rotate(-2deg); }
+        .polaroid-card:nth-child(4) { transform: rotate(2deg); }
+
+        .polaroid-card:hover {
+            transform: scale(1.05) rotate(0deg) !important;
+            z-index: 10;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+        }
+
+        .polaroid-card img {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+            border: 1px solid #eee;
+        }
+
+        .polaroid-caption {
+            margin-top: 12px;
+            font-family: 'Gaegu', cursive;
+            font-size: 1.05rem;
+            color: #444;
+        }
+
+        .gallery-nav-btn {
+            background-color: rgba(0, 82, 155, 0.8);
+            color: white;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s, transform 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 5;
+        }
+
+        .gallery-nav-btn:hover {
+            background-color: #003c71;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" src="assets/audio/perunggu.mp3" loop></audio>
+    <div id="music-toggle" title="Play/Pause Music">🔇</div>
+
+    <!-- Halaman Awal / Landing Page -->
+    <section id="landing" class="fullscreen">
+        <div class="content">
+            <h1>Sebuah Perjalanan Baru</h1>
+            <p style="font-size: 1.1rem;">Beberapa cerita tidak hanya ditulis, tapi juga dijelajahi. Siap untuk memulai?</p>
+            <button id="startButton" class="primary-btn">Mulai Perjalanan</button>
+        </div>
+    </section>
+
+    <!-- Halaman Baru: Countdown -->
+    <div id="page-countdown" class="page fullscreen">
+        <div id="countdown-number" style="font-size: 8rem; font-weight: 700;"></div>
+    </div>
+
+    <!-- Halaman 2: Peta Perjalanan -->
+    <div id="page-map" class="page">
+        <main>
+            <div class="game-map-container">
+                <div class="game-map-title">MAP PERJALANAN</div>
+
+                <div class="map-path">
+                    <div class="road-curve">
+                        <svg viewBox="0 0 400 520" preserveAspectRatio="xMidYMid meet">
+                            <path d="M 100 460 C 100 395, 300 395, 300 350 C 300 305, 100 275, 100 230 C 100 185, 300 155, 300 110 C 300 65, 200 65, 200 40" 
+                                  fill="none" stroke="#5a3d2b" stroke-width="24" stroke-linecap="round" />
+                            <path d="M 100 460 C 100 395, 300 395, 300 350 C 300 305, 100 275, 100 230 C 100 185, 300 155, 300 110 C 300 65, 200 65, 200 40" 
+                                  fill="none" stroke="#ffd700" stroke-width="2.5" stroke-dasharray="8,8" />
+                        </svg>
+                    </div>
+
+                    <div class="map-node node-pos1" data-level="1">
+                        <a onclick="tryShowPage('page-pos1', 1)" class="map-pin" title="Ke Pos 1"><span class="pin-level">1</span></a>
+                        <div class="map-label">Titik Awal</div>
+                    </div>
+                    <div class="map-node node-persib" data-level="2">
+                        <a onclick="tryShowPage('page-persib', 2)" class="map-pin" title="Ke Pos 2"><span class="pin-level">2</span></a>
+                        <div class="map-label">Pos 2</div>
+                    </div>
+                    <div class="map-node node-alam" data-level="3">
+                        <a onclick="tryShowPage('page-alam', 3)" class="map-pin" title="Ke Pos 3"><span class="pin-level">3</span></a>
+                        <div class="map-label">Pos 3</div>
+                    </div>
+                    <div class="map-node node-puncak" data-level="4">
+                        <a onclick="tryShowPage('page-puncak', 4)" class="map-pin" title="Ke Pos 4"><span class="pin-level">4</span></a>
+                        <div class="map-label">Pos 4</div>
+                    </div>
+                    <div class="map-node node-galeri" data-level="5">
+                        <a onclick="tryShowPage('page-galeri', 5)" class="map-pin" title="Ke Galeri"><span class="pin-level">⛰️</span></a>
+                        <div class="map-label">Puncak</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Halaman 3: Pos 1 -->
+    <div id="page-pos1" class="page">
+        <main>
+            <div class="pos-container">
+                <div class="pos-text-content">
+                    <div class="pos-badge">FIRST IMPRESSION</div>
+                    <p>Dunia itu emang aneh ya, susah ditebak. Dari sekian banyaknya manusia, malah bisa kenal gara-gara apk, tapi ya.. tiba-tiba nyambung aja.</p>
+                    <p>Ntahlah, algoritmanya, atau semesta yg suka ngulik urusan orang. Yang jelas obrolan berlanjut sampai sekarang.</p>
+                    <p>Mungkin ada sebab dari semuanya, meskipun caranya sedikit random hihi.. </p>
+                </div>
+                <div class="pos-image-single-container">
+                    <div class="pos-image-item">
+                        <img src="assets/images/bumi.jpg" alt="Planet Bumi" class="rotating-earth">
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center;">
+                <button onclick="returnToMapAndUnlock(1)" class="primary-btn back-to-map-btn">Kembali ke Peta</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Halaman 4: Pos 2 - Sisi Biru-mu -->
+    <div id="page-persib" class="page">
+        <main>
+            <div class="pos2-container">
+                <div class="pos2-card-uniform">
+                    <img src="assets/images/PERSIB DAY POSTER DIGITAL.jfif" alt="Foto Persib 1">
+                </div>
+                <div class="pos2-card-uniform">
+                    <div class="pos2-text-content">
+                        <div style="font-weight: 700; color: #00529B; margin-bottom: 8px; font-size: 1.5rem; font-family: 'Gaegu', cursive;">SISI BIRU</div>
+                        <div style="background-color: #00529B; color: white; display: inline-block; padding: 3px 10px; border-radius: 4px; margin-bottom: 12px; font-family: 'Gaegu', cursive; font-size: 1.1rem; font-weight: 700;">PERSIB DULU, BARU KAMU</div>
+                        <p style="font-size: 1.05rem; color: #444; margin: 0; line-height: 1.4;">Tentang kisah cinta dari generasi ke generasi yang terus menyala, merawat sebuah tradisi kebanggaan. Biru tetap menjadi bisu atas sebuah loyalitas tiada waktu. Menang didukung, kalah ditemani merupakan definisi abadi.</p>
+                    </div>
+                </div>
+                <div class="pos2-card-uniform">
+                    <img src="assets/images/stadion.jpg" alt="Foto Stadion">
+                </div>
+            </div>
+            <div style="text-align: center;">
+                <button onclick="returnToMapAndUnlock(2)" class="primary-btn back-to-map-btn">Kembali ke Peta</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Halaman 5: Karakter Alam (Pos 3) -->
+    <div id="page-alam" class="page">
+        <main>
+            <div class="pos-container" style="position: relative;">
+                <div class="pos-text-content" style="display: flex; flex-direction: column; justify-content: space-between; height: 100%; min-height: 320px;">
+                    <div>
+                        <div class="pos-badge" style="background-color: #4CAF50;">SISI HIJAU</div>
+                        <p style="font-family: 'Gaegu', cursive; font-size: 1.3rem; color: #333; line-height: 1.5; margin: 0; text-align: justify;">
+                            Di setiap langkah menyusuri alam selalu ada cerita tentang ketangguhan, kesabaran, rasa syukur, dan juga kekagumannya yang tak pernah habis. Baginya alam bukan sekedar tempat singgah, melainkan rumah kedua yang punya cara sendiri dalam menyembuhkan lelah, tempat pelarian terbaik dari riuhnya dunia.
+                        </p>
+                    </div>
+                </div>
+                <div style="flex: 0 0 310px; display: flex; flex-direction: column; gap: 15px; align-items: center;">
+                    <div style="width: 100%;">
+                        <img src="assets/images/alam.jpeg" alt="Foto Alam 1" style="width: 100%; height: 150px; object-fit: cover; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.08);">
+                    </div>
+                    <div style="width: 100%;">
+                        <img src="assets/images/alamm.jpeg" alt="Foto Alam 2" style="width: 100%; height: 150px; object-fit: cover; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.08);">
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 20px;">
+                <button onclick="returnToMapAndUnlock(3)" class="primary-btn back-to-map-btn" style="background-color: #4CAF50;">Kembali ke Peta</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Halaman 6: Puncak - Amplop Ulang Tahun -->
+    <div id="page-puncak" class="page">
+        <main>
+            <div style="text-align: center; padding: 20px;">
+                <h2 style="color: black; font-family: 'Montserrat';">Klik amplop di bawah ini...</h2>
+                <div class="envelope-wrapper" onclick="openEnvelope()">
+                    <div id="envelope" class="envelope-container">
+                        <div class="envelope-body"></div>
+                        <div class="envelope-flap"></div>
+                        <div class="envelope-pocket"></div>
+                    </div>
+                </div>
+                <div style="margin-top: 25px;">
+                    <button onclick="returnToMapAndUnlock(4)" class="primary-btn back-to-map-btn" style="background-color: #ffffff; color: #00529B;">Kembali ke Peta</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Halaman 7: Galeri Kenangan -->
+    <div id="page-galeri" class="page">
+        <main>
+            <section class="content-section">
+                <h2>Galeri</h2>
+                
+                <div class="gallery-wrapper">
+                    <button class="gallery-nav-btn" onclick="prevGalleryPage()" title="Sebelumnya">❮</button>
+                    <div class="gallery-container" id="gallery-container"></div>
+                    <button class="gallery-nav-btn" onclick="nextGalleryPage()" title="Berikutnya">❯</button>
+                </div>
+
+                <div style="margin-top: 15px; margin-bottom: 10px;">
+                    <button onclick="showPage('page-video-puncak')" class="primary-btn">Lanjutkan</button>
+                </div>
+
+            </section>
+        </main>
+    </div>
+
+    <!-- Halaman Baru: Tampilan Video Puncak -->
+    <div id="page-video-puncak" class="page">
+        <main>
+            <div class="pos-container" style="position: relative;">
+                <div class="pos-text-content" style="display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
+                    <div>
+                        <p style="font-family: 'Gaegu', cursive; font-size: 1.25rem; color: #333; line-height: 1.5; margin: 0; text-align: left;">
+                            Perjalanannya setenang alam ketika ada rintangan. Selalu melangkah maju dan bangkit seperti persib bandung disetiap liganya. Puncak terakhir bukan hanya di pendakian, namun juga dikarir dan impian. Rezekinya terus mengalir deras penuh kesegaran seperti air yang mengalir. Dan di tengah riuhnya dunia, semoga selalu menemukan keheningan yang menenangkan, jadilah versi terbaik untuk lebih baik lagi, yaa pak upi!
+                        </p>
+                    </div>
+                    <div style="margin-top: 20px; text-align: left;">
+                        <button onclick="completeJourneyAndShowModal()" class="primary-btn" style="background-color: #28a745;">SELESAI</button>
+                    </div>
+                </div>
+                
+                <div style="flex: 0 0 280px; width: 100%; max-width: 280px; display: flex; justify-content: center; align-items: center;">
+                    <div style="width: 100%; position: relative; border: 2px solid #9c27b0; border-radius: 4px; overflow: hidden; background: #000; box-shadow: 0 4px 15px rgba(0,0,0,0.15);">
+                        <video id="puncak-video" style="width: 100%; height: 280px; object-fit: cover; display: block;" autoplay muted loop>
+                            <source src="assets/videos/self.mp4" type="video/mp4">
+                            Browser Anda tidak mendukung tag video.
+                        </video>
+                    </div> 
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Popup Ucapan -->
+    <div id="birthdayModal" class="modal">
+        <div class="modal-content">
+            <h2 style="font-family: 'Montserrat'; color: #00529B;">To: M. Lutfi Faisal</h2>
+            <p style="font-family: 'Gaegu'; font-size: 1 rem;">Barakallah fi umrik, Pak <br> Berkurangnya umur, bertambah juga cerita hidup. Emang sengaja nggak ngucapin di pas tanggal 12 ngg ada hadiah spesial yang disiapin, tapi mungkin ini salah satunya yang guel siapin belum nemu hadiah yang cocoknya apa, lebih tepatnya bingung. Mau apa?<br><br>
+                Tapi ada hadiah yang paling penting yaitu doa, mungkin kali ini baru doa. Yang pastinya doa terbaik buat kamu apapun itu semoga secepatnya terkabul di waktu yang tepat juga, Aamiin...<br><br>
+                Semoga ada waktu untuk bisa bertemu kembali jika Allah memberikan jalannya (klo bowleh maksa). The last, dua kata ajaib yang selalu dikatakan "Maaf" dan "Makasih".Kamu sangat berharga!</p>
+            <button onclick="closeModal()" class="primary-btn">Tutup</button>
+        </div>
+    </div>
+
+    <!-- Modal Popup Finish / Selesai Perjalanan -->
+    <div id="finishModal" class="modal">
+        <div class="modal-content">
+            <h2 style="font-family: 'Montserrat'; color: #28a745; margin-bottom: 15px;">YEAY, SELESAI!</h2>
+            <p style="font-family: 'Gaegu'; font-size: 1.35rem; line-height: 1.5; color: #333;">SELAMAT KAMU SUDAH MELEWATI PERJALANAN. MARI LANJUTKAN PERJALANAN LAINNYA, SEE U NEXT TIME:)</p>
+            <button onclick="document.getElementById('finishModal').style.display = 'none'" class="primary-btn" style="margin-top: 20px;">Tutup</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const startButton = document.getElementById('startButton');
+            const landingPage = document.getElementById('landing');
+            const musicToggle = document.getElementById('music-toggle');
+            const bgMusic = document.getElementById('bg-music');
+
+            let unlockedLevel = 1;
+            const totalLevels = 5;
+            let shouldShowFinishModal = false;
+
+            startButton.addEventListener('click', function() {
+                landingPage.style.opacity = '0';
+                bgMusic.play().catch(error => console.log("Autoplay dicegah oleh browser."));
+                musicToggle.textContent = '🔊';
+
+                setTimeout(() => {
+                    landingPage.style.display = 'none';
+                    showPage('page-countdown');
+                    
+                    let count = 3;
+                    const countdownNumberEl = document.getElementById('countdown-number');
+                    countdownNumberEl.textContent = count;
+
+                    const countdownInterval = setInterval(() => {
+                        count--;
+                        countdownNumberEl.textContent = count;
+                        if (count === 0) {
+                            clearInterval(countdownInterval);
+                            showPage('page-map');
+                        }
+                    }, 1000);
+                }, 1000);
+            });
+
+            musicToggle.addEventListener('click', function() {
+                if (bgMusic.paused) {
+                    bgMusic.play();
+                    musicToggle.textContent = '🔊';
+                } else {
+                    bgMusic.pause();
+                    musicToggle.textContent = '🔇';
+                }
+            });
+
+            function updateMapView() {
+                const mapPins = document.querySelectorAll('.map-node .map-pin');
+                mapPins.forEach(pin => {
+                    const level = parseInt(pin.parentElement.getAttribute('data-level'));
+                    
+                    pin.classList.remove('locked', 'completed');
+                    const levelSpan = pin.parentElement.querySelector('.pin-level');
+                    if (levelSpan) {
+                        pin.innerHTML = `<span class="pin-level">${levelSpan.textContent}</span>`;
+                    }
+
+                    if (level > unlockedLevel) {
+                        pin.classList.add('locked');
+                    } else if (level < unlockedLevel) {
+                        pin.classList.add('completed');
+                        pin.innerHTML = '✓';
+                    }
+                });
+            }
+
+            window.showPage = function(pageId) {
+                const pages = document.querySelectorAll('.page');
+                pages.forEach(page => {
+                    page.style.display = 'none';
+                });
+    
+                const targetPage = document.getElementById(pageId);
+                if (targetPage) {
+                    targetPage.style.display = 'flex';
+                }
+
+                if (pageId === 'page-map') {
+                    updateMapView();
+                    if (shouldShowFinishModal) {
+                        document.getElementById('finishModal').style.display = 'flex';
+                        shouldShowFinishModal = false;
+                    }
+                }
+            }
+
+            window.tryShowPage = function(pageId, level) {
+                if (level <= unlockedLevel) {
+                    showPage(pageId);
+                }
+            }
+
+            window.returnToMapAndUnlock = function(completedLevel) {
+                if (completedLevel === unlockedLevel && unlockedLevel < totalLevels) {
+                    unlockedLevel++;
+                }
+                showPage('page-map');
+            }
+
+            // ==========================================
+            // DATA & LOGIKA PAGINASI GALERI POLAROID
+            // ==========================================
+            const galleryPages = [
+                [
+                    { img: "assets/images/c.jpeg", caption: "Lagi cerah-cerahnya" },
+                    { img: "assets/images/d.jpeg", caption: "Mode sholeh cnh, ngakak ya allah wkwk" },
+                    { img: "assets/images/b.jpeg", caption: "Nemenin orang introvert nongki" }
+                ],
+                [
+                    { img: "assets/images/f.jpeg", caption: "First time dijemput, ngg mau natap muka sama sekali bjir:(" },
+                    { img: "assets/images/berdua.jpeg", caption: "Susah bgt maksa buat bisa mirror selfie" },
+                    { img: "assets/images/e.jpeg", caption: "Versi mbg yg kurang estetik" },
+                    { img: "assets/images/a.jpeg", caption: "Kali ini ngg bisa dipaksa, yasudah fotoin diem diem jeu.."}
+                ]
+            ];
+
+            let currentGalleryIndex = 0;
+
+            window.renderGallery = function() {
+                const container = document.getElementById('gallery-container');
+                container.innerHTML = "";
+                
+                galleryPages[currentGalleryIndex].forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = 'polaroid-card';
+                    card.innerHTML = `
+                        <img src="${item.img}" alt="Foto Kenangan">
+                        <div class="polaroid-caption">${item.caption}</div>
+                    `;
+                    container.appendChild(card);
+                });
+            }
+
+            window.nextGalleryPage = function() {
+                currentGalleryIndex = (currentGalleryIndex + 1) % galleryPages.length;
+                renderGallery();
+            }
+
+            window.prevGalleryPage = function() {
+                currentGalleryIndex = (currentGalleryIndex - 1 + galleryPages.length) % galleryPages.length;
+                renderGallery();
+            }
+
+            // Fungsi Membuka Amplop & Menampilkan Modal Ucapan
+            window.openEnvelope = function() {
+                const envelope = document.getElementById('envelope');
+                envelope.classList.add('open');
+                
+                setTimeout(() => {
+                    document.getElementById('birthdayModal').style.display = 'flex';
+                }, 400);
+            }
+
+            // Fungsi Menutup Modal & Mengembalikan Amplop ke Posisi Tertutup Rapat
+            window.closeModal = function() {
+                document.getElementById('birthdayModal').style.display = 'none';
+                const envelope = document.getElementById('envelope');
+                envelope.classList.remove('open');
+            }
+
+            window.completeJourneyAndShowModal = function() {
+                shouldShowFinishModal = true;
+                unlockedLevel = totalLevels;
+                showPage('page-map');
+            }
+
+            renderGallery();
+            updateMapView();
+        });
+    </script>
+</body>
+</html>
